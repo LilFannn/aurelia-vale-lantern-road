@@ -268,7 +268,7 @@ function update(dt) {
 
   if (wagon.occupied) {
     const turn = (left ? -1 : 0) + (right ? 1 : 0);
-    wagon.angle += turn * 1.9 * dt * (wagon.speed < 0 ? -1 : 1);
+    wagon.angle += turn * 2.05 * dt // crisper steering at coast-road speed * (wagon.speed < 0 ? -1 : 1);
     if (up) wagon.speed += 430 * dt;
     if (down) wagon.speed -= 380 * dt;
     wagon.speed *= Math.pow(0.32, dt);
@@ -299,7 +299,7 @@ function update(dt) {
     const sprinting = keys.has('shift') && state.stamina > 0.02 && player.moving;
     if (sprinting) state.stamina = Math.max(0, state.stamina - dt * 0.32);
     else state.stamina = Math.min(1, state.stamina + dt * 0.22);
-    const speed = sprinting ? 392 : 252;
+    const speed = sprinting ? 408 : 252; // sprint feels like a dash between landmarks
     if (player.moving) {
       moveActor(player, mx * speed * dt, my * speed * dt, 20);
       player.walk += dt * (sprinting ? 15 : 11);
